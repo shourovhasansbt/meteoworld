@@ -33,9 +33,11 @@ jobs:
 
       - name: Create local.properties and Gradle wrapper
         run: |
+          set -x
+          which flutter; flutter --version
           echo "flutter.sdk=$(dirname $(dirname $(readlink -f $(which flutter))))" > android/local.properties
-          echo "sdk.dir=$ANDROID_SDK_ROOT" >> android/local.properties
-          cd android && gradle wrapper --gradle-version 8.10.2
+          cat android/local.properties
+          cd android && gradle wrapper --gradle-version 8.10.2 --stacktrace
 
       - name: Analyze (non-blocking)
         run: flutter analyze || true
