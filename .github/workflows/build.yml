@@ -31,13 +31,14 @@ jobs:
       - run: python3 tool/gen_icons.py
       - run: flutter pub get
 
-      - name: Create local.properties and Gradle wrapper
+      - name: Regenerate android wrapper
         run: |
-          set -x
-          which flutter; flutter --version
-          echo "flutter.sdk=$(dirname $(dirname $(readlink -f $(which flutter))))" > android/local.properties
-          cat android/local.properties
-          cd android && gradle wrapper --gradle-version 8.10.2 --stacktrace
+          flutter create --platforms=android --project-name meteoworld --org com.shourov .
+          python3 tool/gen_icons.py
+          sed -i 's/android:label="[^"]*"/android:label="Weather Pro"/' android/app/src/main/AndroidManifest.xml
+          sed -i 's|</manifest>|<uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/><uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/></manifest>|' android/app/src/main/AndroidManifest.xml
+          grep -q signingConfig android/app/build.gradle || sed -i 's/buildTypes {/buildTypes { release { signingConfig = signingConfigs.debug }/' android/app/build.gradle
+          ls android/gradlew && cat android/app/build.gradle
 
       - name: Analyze (non-blocking)
         run: flutter analyze || true
