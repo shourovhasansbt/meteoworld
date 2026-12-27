@@ -143,9 +143,9 @@ class SectionCard extends StatelessWidget {
       margin: const EdgeInsets.fromLTRB(16, 10, 16, 0),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.10),
+        color: Colors.white.withOpacity(0.10),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
+        border: Border.all(color: Colors.white.withOpacity(0.14)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -185,7 +185,7 @@ class StatTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.07),
+        color: Colors.white.withOpacity(0.07),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -301,8 +301,8 @@ class _LinePainter extends CustomPainter {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              color.withValues(alpha: 0.35),
-              color.withValues(alpha: 0.02)
+              color.withOpacity(0.35),
+              color.withOpacity(0.02)
             ],
           ).createShader(Rect.fromLTWH(0, padTop, size.width, h)));
     canvas.drawPath(
@@ -435,7 +435,7 @@ class _SkeletonState extends State<Skeleton>
               height: h,
               margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: alpha),
+                color: Colors.white.withOpacity(alpha),
                 borderRadius: BorderRadius.circular(20),
               ),
             );

@@ -9,11 +9,11 @@ void main() {
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.light,
   ));
-  runApp(const Weather ProApp());
+  runApp(const WeatherProApp());
 }
 
-class Weather ProApp extends StatelessWidget {
-  const Weather ProApp({super.key});
+class WeatherProApp extends StatelessWidget {
+  const WeatherProApp({super.key});
 
   @override
   Widget build(BuildContext context) {

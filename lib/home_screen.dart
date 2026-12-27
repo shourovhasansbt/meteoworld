@@ -125,8 +125,7 @@ class _HomeScreenState extends State<HomeScreen> {
       }
       if (mounted) setState(() => _refreshing = true);
       final pos = await Geolocator.getCurrentPosition(
-        locationSettings:
-            const LocationSettings(accuracy: LocationAccuracy.medium),
+        desiredAccuracy: LocationAccuracy.medium,
       );
       await _load(Place(
         name: 'My Location',
@@ -372,8 +371,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   decoration: BoxDecoration(
                     color: j == 0
-                        ? Colors.white.withValues(alpha: 0.20)
-                        : Colors.white.withValues(alpha: 0.06),
+                        ? Colors.white.withOpacity(0.20)
+                        : Colors.white.withOpacity(0.06),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Column(
@@ -470,7 +469,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         Container(
                           height: 6,
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.14),
+                            color: Colors.white.withOpacity(0.14),
                             borderRadius: BorderRadius.circular(3),
                           ),
                         ),
