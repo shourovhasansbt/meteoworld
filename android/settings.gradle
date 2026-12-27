@@ -1,0 +1,25 @@
+pluginManagement{
+  def flutterSdkPath = {
+    def candidates = []
+    def properties = new Properties()
+    def localPropertiesFile = file('local.properties')
+    if (localPropertiesFile.exists()) localPropertiesFile.withInputStream { properties.load(it) }
+    candidates << properties.getProperty('flutter.sdk')
+    candidates << System.getenv('FLUTTER_ROOT')
+    candidates << System.getenv('FLUTTER_HOME')
+    def path = System.getenv('PATH') ?: ''
+    for (def dir : path.split(File.pathSeparator)) {
+      if (new File(dir, 'flutter').exists()) candidates << new File(dir).parentFile.absolutePath
+    }
+    ['/opt/hostedtoolcache/flutter','/home/runner/hostedtoolcache/flutter', System.getProperty('user.home')+'/hostedtoolcache/flutter'].each { base ->
+      def b=new File(base); if(b.exists()) b.eachDir { v -> v.eachDir { arch -> candidates << arch.absolutePath } }
+    }
+    def sdk = candidates.find { it && new File(it, 'packages/flutter_tools/gradle').exists() }
+    assert sdk : 'Flutter SDK not found in ' + candidates
+    return sdk
+  }()
+  includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
+  repositories{google();mavenCentral();gradlePluginPortal()}
+}
+plugins{id 'dev.flutter.flutter-plugin-loader' version '1.0.0';id 'com.android.application' version '8.7.3' apply false;id 'org.jetbrains.kotlin.android' version '2.1.0' apply false}
+include ':app'
