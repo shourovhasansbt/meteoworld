@@ -38,6 +38,7 @@ jobs:
           sed -i 's/android:label="[^"]*"/android:label="Weather Pro"/' android/app/src/main/AndroidManifest.xml
           sed -i 's|</manifest>|<uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/><uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/></manifest>|' android/app/src/main/AndroidManifest.xml
           grep -q signingConfig android/app/build.gradle || sed -i 's/buildTypes {/buildTypes { release { signingConfig = signingConfigs.debug }/' android/app/build.gradle
+          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 35/; s/targetSdk = flutter.targetSdkVersion/targetSdk = 35/' android/app/build.gradle
           ls android/gradlew && cat android/app/build.gradle
 
       - name: Analyze (non-blocking)
@@ -47,8 +48,14 @@ jobs:
       # android/app/build.gradle) so the APK installs directly,
       # no keystore secret needed.
       - name: Build release APK
-        run: flutter build apk --release
+        run: flutter build apk --release -v 2>&1 | tee build.log; test ${PIPESTATUS[0]} -eq 0
 
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
       - name: Build release AAB
         run: flutter build appbundle --release
 
